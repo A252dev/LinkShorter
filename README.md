@@ -1,6 +1,6 @@
 ## Link shorter (PHP 8.4, MySQL)
 
-- Сервис сокращения ссылок.
-- Для начала работы настроить подключение к базе данных в файле './config/connections.php'.
-- Создать таблицу 'links' (в текущей директории лежит sql файл с запросом).
-* При желании можно сделать не 5 символов как было в тз, а больше (в коде прописан комментарий)
+- Link provision service.
+- To get started, set up a connection to the database in the file './config/connections.php'.
+- Create a "links" table (there is an sql file with a query in the current directory).
+* If desired, you can make it more than 5 characters, as was in the technical specifications (there is a comment in the code)

@@ -5,12 +5,12 @@ require_once '../config/connections.php';
 if (isset($_POST['url'])) {
 
     if (!str_contains($_POST['url'], "http")) {
-        throw new Exception('Ошибка! Ссылка введена некорректно.');
+        throw new Exception('Error! The link is entered incorrectly.');
         exit();
     }
 
     $originalUrl = $_POST['url'];
-    $shortCode = generateShortCode(5); // 5 символов по умолчанию, при желании можно сделать генерацию большего кол-ва
+    $shortCode = generateShortCode(5); // 5 characters by default, if desired, you can generate a larger number
 
     $haveCode = false;
     while (!$haveCode) {
@@ -19,7 +19,7 @@ if (isset($_POST['url'])) {
         $checkStmt->bindParam(':short_code', $shortCode);
         $checkStmt->execute();
 
-        // записываем уникальные коды в базу
+        // we write unique codes into the database
         if (empty($checkStmt->fetchColumn())) {
 
             $stmt = $connection->prepare("INSERT INTO links (original_url, short_code) VALUES (:original_url, :short_code)");

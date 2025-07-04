@@ -3,15 +3,15 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Сократитель ссылок</title>
+    <title>Link shortener</title>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 
 <body>
-    <h1>Сократитель ссылок</h1>
+    <h1>Link shortener</h1>
     <form id="urlForm">
-        <input type="text" id="originalUrl" placeholder="Введите оригинальный URL" required>
-        <button type="submit">Сократить</button>
+        <input type="text" id="originalUrl" placeholder="Enter original URL" required>
+        <button type="submit">Short</button>
     </form>
     <div id="shortUrl"></div>
 
@@ -27,10 +27,10 @@
                         url: originalUrl
                     },
                     success: function(response) {
-                        $('#shortUrl').html('Короткая ссылка: <a href="' + response + '" target="_blank" >' + response + '</a>');
+                        $('#shortUrl').html('Short link is: <a href="' + response + '" target="_blank" >' + response + '</a>');
                     },
                     error: function() {
-                        $('#shortUrl').html('Ошибка! Ссылка введена некорректно.');
+                        $('#shortUrl').html('Error! The link is entered incorrectly.');
                     }
                 });
             });
@@ -52,12 +52,12 @@ if (!empty($shortCode)) {
     $stmt->execute();
     $url = $stmt->fetchColumn();
 
-    // если сокращенная ссылка есть, то делаем переадресацию
+    // if there is a shortened link, then we redirect
     if ($url) {
         header("Location: $url");
         exit();
     } else {
-        // если нет, то отправляем пользователя на главную
+        // if not, then we send the user to the main page
         header("Location: http://" . $_SERVER['HTTP_HOST'] . "");
     }
 }
